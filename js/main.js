@@ -33,13 +33,12 @@ async function walk(dirHandle, depth){
     for await (const [name, handle] of it) {
         entries.push({ name, handle });
     }
-    console.log(entries);
+    entries.sort((a, b) => {
+        if(a.handle.kind !== b.handle.kind){
+            return a.handle.kind === 'directory' ? -1 : 1;
+        }
+        return a.name.localeCompare(b.name);
 
-    const arr = [3, 1, 2];
-    const result = arr.sort;
-    console.log(arr);
-    
-    
-    
-    
+    })
+    console.log(entries);
 }
