@@ -29,17 +29,16 @@ async function walk(dirHandle, depth){
     // dirHandle.entries provides and iterator so we can iterate over it
     const it = dirHandle.entries(); 
     // here 'it' is iterable 
-    
-    for await (const [key, value] of dirHandle.entries()){
-        console.log({key, value});
-    }
+
     for await (const [name, handle] of it) {
         entries.push({ name, handle });
     }
-    // entries.sort((a,b) => {   
-    //     (b.handle.kind === 'directory') - (a.handle.kind === 'directory') ||}
-    //     a.name.localeCompare(b.name) 
-    // });
+    console.log(entries);
+
+    const arr = [3, 1, 2];
+    const result = arr.sort;
+    console.log(arr);
+    
     
     
     
