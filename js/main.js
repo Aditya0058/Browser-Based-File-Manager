@@ -1,10 +1,11 @@
 const output = document.getElementById('output');
+let history = [];
 
 function fmt(bytes){
     if(bytes<1024) return bytes + ' B';
     if(bytes<1024 ** 2) return (bytes/1024).tofixed(1) + ' KB';
     if(bytes<1024 ** 3) return bytes/(1024 ** 2).tofixed(1) + ' B';
-    return (bytes / 1024 ** 3).toFixed(1) +   ' GB';
+    return (bytes / 1024 ** 3).tofixed(1) +   ' GB';
 }
 
 document.getElementById('pickModern').addEventListener('click', async ()=>{
@@ -17,14 +18,17 @@ document.getElementById('pickModern').addEventListener('click', async ()=>{
     try{
         const dirHandle = await window.showDirectoryPicker();
         output.innerHTML = `<strong>${dirHandle.name}</strong>`;
-        await walk(dirHandle,  0);
+        await showContent(dirHandle);
     }catch (err){
         console.log(err);
     }
 });
 
-async function walk(dirHandle, depth){
-    const indent = '    '.repeat(depth);
+async function showContent(dirHandle){
+    
+    const cdn = document.getElementById("current-directory-name");
+    cdn.innerHTML = `${dirHandle.name}`
+    history.push(dirHandle);
     const entries = [];
     // dirHandle.entries provides and iterator so we can iterate over it
     const it = dirHandle.entries(); 
@@ -39,12 +43,13 @@ async function walk(dirHandle, depth){
         }
         return a.name.localeCompare(b.name);
     })
-    console.log(entries);
-    for await (const [name, handle] of dirHandle.entries()) {
-        entries.push({ name, handle });
+    
+    let outputContent = "";
+    for(let i = 0; i < entries.length; i++){
+        outputContent += `<li><button class="file-btn">${entries[i].name}</button></li>`
     }
     
-    for(let i = 0; i < entries.length-1; i++){
-        console.log(entries[i].name);
-    }
-}
+    output.innerHTML = `<ul>${outputContent}</ul>`;
+
+
+}    
