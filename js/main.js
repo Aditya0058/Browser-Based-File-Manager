@@ -61,16 +61,12 @@ async function showContent(dirHandle){
             }
         });
     });
-
-    
-}     
+}
     
 const goback = document.getElementById("goBack-btn");
 goback.addEventListener("click", ()=>{
-    // if (history.length <= 1) return;
     let temp = history.at(-2);
     history.pop();
-    history.pop()
-    showContent(temp); 
-
-})    
+    history.pop();
+    showContent(temp);
+})
