@@ -44,12 +44,33 @@ async function showContent(dirHandle){
         return a.name.localeCompare(b.name);
     })
     
-    let outputContent = "";
-    for(let i = 0; i < entries.length; i++){
-        outputContent += `<li><button class="file-btn">${entries[i].name}</button></li>`
-    }
+    output.innerHTML = "<ul>" + entries.map(({name, handle}) => `
+        <li class="${handle.kind}">
+            <button class="entry-btn" data-kind="${handle.kind}">
+                ${handle.kind === "directory" ? '📁 ' : '📄 '} ${name}
+            </button>
+        </li>
+    `).join('') + `</ul>`; 
+
+    const buttons = output.querySelectorAll(".entry-btn");
+    buttons.forEach((btn, i) => {
+        btn.addEventListener("click", ()=>{ 
+            const { handle } = entries[i];
+            if(handle.kind === 'directory'){
+                showContent(handle);
+            }
+        });
+    });
+
     
-    output.innerHTML = `<ul>${outputContent}</ul>`;
+}     
+    
+const goback = document.getElementById("goBack-btn");
+goback.addEventListener("click", ()=>{
+    // if (history.length <= 1) return;
+    let temp = history.at(-2);
+    history.pop();
+    history.pop()
+    showContent(temp); 
 
-
-}    
+})    
