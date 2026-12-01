@@ -29,7 +29,18 @@ async function showContent(dirHandle){
     const cdn = document.getElementById("current-directory-name");
     // cdn.innerHTML = `${dirHandle.name}`
     history.push(dirHandle);
-    cdn.innerHTML = `${history.map(h => h.name).join(' / ')}`;
+    const escapeHtml = s => s.replace(/[&<>"']/g, c => ({
+        '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'
+    }[c]));
+    cdn.innerHTML = history
+      .map((h, i) => `<button class='nav-directory-btn' data-index="${i}">${escapeHtml(h.name)}</button>`)
+      .join('/');
+    cdn.addEventListener("click", (e)=>{
+        const btn = e.target.closest('.nav-directory-btn');
+        if(!btn) return;
+        dirHistory.length = idx + 1;                     
+        loadDirectory(History[idx], { push: false });
+    })
     const entries = [];
     // dirHandle.entries provides and iterator so we can iterate over it
     const it = dirHandle.entries(); 
@@ -48,14 +59,14 @@ async function showContent(dirHandle){
     output.innerHTML = "<ul>" + entries.map(({name, handle}) => `
         <li class="${handle.kind}">
             <button class="entry-btn" data-kind="${handle.kind}">
-                ${handle.kind === "directory" ? '📁 ' : '📄 '} ${name}
+                ${handle.kind === "directory" ? 'FOLDER ' : 'FILE '} ${name}
             </button>
         </li>
     `).join('') + `</ul>`; 
 
     const buttons = output.querySelectorAll(".entry-btn");
     buttons.forEach((btn, i) => {
-        btn.addEventListener("click", ()=>{ 
+        btn.addEventListener("click", ()=>{
             const { handle } = entries[i];
             if(handle.kind === 'directory'){
                 showContent(handle);
