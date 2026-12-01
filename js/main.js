@@ -27,8 +27,9 @@ document.getElementById('pickModern').addEventListener('click', async ()=>{
 async function showContent(dirHandle){
     
     const cdn = document.getElementById("current-directory-name");
-    cdn.innerHTML = `${dirHandle.name}`
+    // cdn.innerHTML = `${dirHandle.name}`
     history.push(dirHandle);
+    cdn.innerHTML = `${history.map(h => h.name).join(' / ')}`;
     const entries = [];
     // dirHandle.entries provides and iterator so we can iterate over it
     const it = dirHandle.entries(); 
@@ -62,7 +63,7 @@ async function showContent(dirHandle){
         });
     });
 }
-    
+
 const goback = document.getElementById("goBack-btn");
 goback.addEventListener("click", ()=>{
     let temp = history.at(-2);
