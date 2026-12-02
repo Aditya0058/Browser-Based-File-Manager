@@ -18,6 +18,7 @@ document.getElementById('pickModern').addEventListener('click', async ()=>{
     try{
         const dirHandle = await window.showDirectoryPicker();
         output.innerHTML = `<strong>${dirHandle.name}</strong>`;
+        history.length = 0;
         await showContent(dirHandle);
     }catch (err){
         console.log(err);
@@ -33,13 +34,20 @@ async function showContent(dirHandle){
         '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'
     }[c]));
     cdn.innerHTML = history
-      .map((h, i) => `<button class='nav-directory-btn' data-index="${i}">${escapeHtml(h.name)}</button>`)
+      .map((h, i) => `<button class='nav-directory-btn' data-index="${i}" data-handle="${h}">${escapeHtml(h.name)}</button>`)
       .join('/');
     cdn.addEventListener("click", (e)=>{
         const btn = e.target.closest('.nav-directory-btn');
         if(!btn) return;
-        dirHistory.length = idx + 1;                     
-        loadDirectory(History[idx], { push: false });
+
+        const index = Number(btn.dataset.index);
+        const handle = history[index];
+        if(!handle) return;
+
+        history.length = index;
+        
+        showContent(handle);
+
     })
     const entries = [];
     // dirHandle.entries provides and iterator so we can iterate over it
