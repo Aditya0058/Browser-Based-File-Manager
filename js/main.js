@@ -1,7 +1,14 @@
-import { element } from "./dom.js";
-import { state, currentDir } from "./state.js";
+const output = document.getElementById('output');
+let history = [];
 
-element.pickmodern.addEventListener('click', async ()=>{
+function fmt(bytes){
+    if(bytes<1024) return bytes + ' B';
+    if(bytes<1024 ** 2) return (bytes/1024).tofixed(1) + ' KB';
+    if(bytes<1024 ** 3) return bytes/(1024 ** 2).tofixed(1) + ' B';
+    return (bytes / 1024 ** 3).tofixed(1) +   ' GB';
+}
+
+document.getElementById('pickModern').addEventListener('click', async ()=>{
 
     if(!window.showDirectoryPicker){
         alert ("Your browser doesn't support the modern API. Use the fallback button")
@@ -10,8 +17,8 @@ element.pickmodern.addEventListener('click', async ()=>{
 
     try{
         const dirHandle = await window.showDirectoryPicker();
-        element.output.innerHTML = `<strong>${dirHandle.name}</strong>`;
-        state.history.length = 0;
+        output.innerHTML = `<strong>${dirHandle.name}</strong>`;
+        history.length = 0;
         await showContent(dirHandle);
     }catch (err){
         console.log(err);
@@ -20,23 +27,24 @@ element.pickmodern.addEventListener('click', async ()=>{
 
 async function showContent(dirHandle){
     
+    const cdn = document.getElementById("current-directory-name");
     // cdn.innerHTML = `${dirHandle.name}`
-    state.history.push(dirHandle);
+    history.push(dirHandle);
     const escapeHtml = s => s.replace(/[&<>"']/g, c => ({
         '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'
     }[c]));
-    element.cdn.innerHTML = state.history
+    cdn.innerHTML = history
       .map((h, i) => `<button class='nav-directory-btn' data-index="${i}" data-handle="${h}">${escapeHtml(h.name)}</button>`)
       .join('/');
-    element.cdn.addEventListener("click", (e)=>{
+    cdn.addEventListener("click", (e)=>{
         const btn = e.target.closest('.nav-directory-btn');
         if(!btn) return;
 
         const index = Number(btn.dataset.index);
-        const handle = state.history[index];
+        const handle = history[index];
         if(!handle) return;
 
-        state.history.length = index;
+        history.length = index;
         
         showContent(handle);
 
@@ -56,7 +64,7 @@ async function showContent(dirHandle){
         return a.name.localeCompare(b.name);
     })
     
-    element.output.innerHTML = "<ul>" + entries.map(({name, handle}) => `
+    output.innerHTML = "<ul>" + entries.map(({name, handle}) => `
         <li class="${handle.kind}">
             <button class="entry-btn" data-kind="${handle.kind}">
                 ${handle.kind === "directory" ? 'FOLDER ' : 'FILE '} ${name}
@@ -64,9 +72,9 @@ async function showContent(dirHandle){
         </li>
     `).join('') + `</ul>`; 
 
-    const buttons = element.output.querySelectorAll(".entry-btn");
+    const buttons = output.querySelectorAll(".entry-btn");
     buttons.forEach((btn, i) => {
-        btn.addEventListener("dblclick", ()=>{
+        btn.addEventListener("click", ()=>{
             const { handle } = entries[i];
             if(handle.kind === 'directory'){
                 showContent(handle);
@@ -75,9 +83,10 @@ async function showContent(dirHandle){
     });
 }
 
-element.goback.addEventListener("click", ()=>{
+const goback = document.getElementById("goBack-btn");
+goback.addEventListener("click", ()=>{
     let temp = history.at(-2);
-    state.history.pop();
-    state.history.pop();
+    history.pop();
+    history.pop();
     showContent(temp);
 })
