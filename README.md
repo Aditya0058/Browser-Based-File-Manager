@@ -3,7 +3,7 @@ It is simply shows the content inside the local directory you choose (My Future 
 
 ## How to use it 
 1. open website or host it my urself by cloning and running that index.html as server (remember opeling file:// directly by clicking index.html will not work here)
-2. Click on Pick folder and choose folder u want to see content inside it
+2. Click on Pick folder and choose folder u want to see content inside it - do not use folder which has system files otherwise it willl show error
 3. Browse throgh content and u will see curreny path on top
 4. You can click on left arraw to go back and u can also click on particular folder in that location to jump to it.
 
