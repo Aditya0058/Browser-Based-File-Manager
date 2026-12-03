@@ -21,6 +21,9 @@ h1{
     font-family: monospace;
     color: aliceblue;
     background-color: rgb(0, 0, 0);
+    display: flex;
+    align-items: center;
+    gap: 10px;
 }
 
 
@@ -34,17 +37,14 @@ h1{
 
 
 } 
-
-.nav-directory-btn{
-    background-color: transparent;
-    border: none;
-
-}
 .directory-div{
     background-color: rgb(63, 63, 65);
     width: 90vw;
     height: 38px;
     border-radius: 8px;
+    display: flex;
+    align-items: center;
+    
 }
 #goBack-btn {
     border-radius: 8px;
@@ -57,4 +57,19 @@ h1{
     display: flex;
     align-items: center;
     justify-content: center;
+}
+#current-directory-name{
+    padding: 10px;
+    color: blueviolet;
+    opacity: 100%;
+    display: flex;
+    align-items: center;
+}
+.nav-directory-btn{
+    background-color: transparent;
+    color: aliceblue;
+    font-family: monospace;
+    border: none;
+    cursor: pointer;
+
 }
