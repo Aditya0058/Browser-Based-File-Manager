@@ -35,7 +35,7 @@ async function showContent(dirHandle){
         const index = Number(btn.dataset.index);
         const handle = state.history[index];
         if(!handle) return;
-
+ 
         state.history.length = index;
         
         showContent(handle);
@@ -76,7 +76,7 @@ async function showContent(dirHandle){
 }
 
 element.goback.addEventListener("click", ()=>{
-    let temp = history.at(-2);
+    let temp = state.history.at(-2);
     state.history.pop();
     state.history.pop();
     showContent(temp);

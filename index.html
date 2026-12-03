@@ -8,16 +8,25 @@
 </head>
 <body>
   <header class="app-header">
-    <h1> Folder Browser</h1>
+    <div class="header">
+      <h1> Folder Browser</h1>
+      <button id="pickModern">Pick Folder</button>
+    </div>
 
-<button id="pickModern">Pick folder (modern)</button>
 
 <!-- Hidden input used by the fallback method -->
 <input type="file" id="fileInput" webkitdirectory directory multiple hidden />
-<button id="goBack-btn">Go back</button>
-<h2 id="current-directory-name"></h2>
+<div class="below-headers">
+  <button id="goBack-btn"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M10 7L5 12L10 17M5 12H19" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+</button>
+  <div class="directory-div">
+    <h2 id="current-directory-name">Directory Location here</h2>
+  </div>
+</div>
 <div id="output">No folder selected yet.</div>
-<div class="directory-map"></div>
   <script type="module" src="./js/main.js"></script>
+
 </body>
 </html>
