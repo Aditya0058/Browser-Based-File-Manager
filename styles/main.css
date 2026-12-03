@@ -97,9 +97,17 @@ h1{
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
     gap: 10px;
+    list-style: none;
 }
 #output{
     background-color: transparent;
     max-width: 100vw;
-    
+
+}
+
+#output{
+    font-family: monospace;
+    font-size: large;
+    color: aliceblue;
+    padding: 10px;
 }

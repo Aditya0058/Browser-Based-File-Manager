@@ -1,5 +1,6 @@
 import { element } from "./dom.js";
 import { state, currentDir } from "./state.js";
+// import { selectDirectory } from "./fs.js";
 
 element.pickmodern.addEventListener('click', async ()=>{
 
